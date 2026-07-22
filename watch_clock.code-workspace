@@ -1,0 +1,14 @@
+{
+	"folders": [
+		{
+			"path": "."
+		},
+		{
+			"path": "../odi_stack"
+		},
+		{
+			"path": "../../../../../../Desktop/git/esp/esp-idf"
+		}
+	],
+	"settings": {}
+}

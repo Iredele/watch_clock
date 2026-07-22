@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About</title>
+    <style>
+        :root {
+            color-scheme: light dark;
+            --bg: #111318;
+            --fg: #f2f3f5;
+            --muted: #8a8f98;
+            --accent: #6ea8fe;
+        }
+
+        @media (prefers-color-scheme: light) {
+            :root {
+                --bg: #f2f3f5;
+                --fg: #111318;
+                --muted: #5b6069;
+                --accent: #2f6fed;
+            }
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            height: 100%;
+            margin: 0;
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            padding: 2rem;
+            background: var(--bg);
+            color: var(--fg);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            text-align: center;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: clamp(1.75rem, 5vw, 2.5rem);
+        }
+
+        p {
+            max-width: 32rem;
+            color: var(--muted);
+            line-height: 1.5;
+        }
+
+        a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Wall Clock</h1>
+    <p>
+        An ESP32 that connects over Wi-Fi, syncs its clock via SNTP,
+        and serves this page from flash so any browser on the network
+        can see the current time.
+    </p>
+    <p>
+        <a href="/">&larr; Back to the clock</a>
+    </p>
+
+</body>
+
+</html>

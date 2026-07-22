@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analog Clock</title>
+    <style>
+        :root {
+            color-scheme: light dark;
+            --bg: #111318;
+            --fg: #f2f3f5;
+            --muted: #8a8f98;
+            --accent: #6ea8fe;
+            --face: #1b1e26;
+        }
+
+        @media (prefers-color-scheme: light) {
+            :root {
+                --bg: #f2f3f5;
+                --fg: #111318;
+                --muted: #5b6069;
+                --accent: #2f6fed;
+                --face: #ffffff;
+            }
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            height: 100%;
+            margin: 0;
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 1.5rem;
+            background: var(--bg);
+            color: var(--fg);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        #face {
+            position: relative;
+            width: min(70vmin, 24rem);
+            height: min(70vmin, 24rem);
+            border-radius: 50%;
+            background: var(--face);
+            box-shadow: 0 0 0 2px var(--muted) inset;
+        }
+
+        .tick {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            width: 2px;
+            height: 50%;
+            transform-origin: top;
+            background: var(--muted);
+            opacity: 0.4;
+        }
+
+        .tick.hour {
+            width: 3px;
+            opacity: 0.8;
+        }
+
+        .tick span {
+            position: absolute;
+            top: 0.6rem;
+            left: 50%;
+            transform: translateX(-50%);
+            display: block;
+            width: 2px;
+            height: 8%;
+            background: var(--muted);
+        }
+
+        .hand {
+            position: absolute;
+            left: 50%;
+            bottom: 50%;
+            transform-origin: bottom;
+            border-radius: 999px;
+            background: var(--fg);
+        }
+
+        #hour-hand {
+            width: 1%;
+            height: 27%;
+        }
+
+        #minute-hand {
+            width: 0.8%;
+            height: 38%;
+        }
+
+        #second-hand {
+            width: 0.4%;
+            height: 42%;
+            background: var(--accent);
+        }
+
+        #hub {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            width: 1rem;
+            height: 1rem;
+            border-radius: 50%;
+            background: var(--accent);
+            transform: translate(-50%, -50%);
+        }
+
+        #date {
+            font-size: clamp(1rem, 3vw, 1.5rem);
+            color: var(--muted);
+        }
+
+        a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="face">
+        <div id="hour-hand" class="hand"></div>
+        <div id="minute-hand" class="hand"></div>
+        <div id="second-hand" class="hand"></div>
+        <div id="hub"></div>
+    </div>
+    <div id="date">-</div>
+    <a href="/">&larr; Digital clock</a>
+
+    <script>
+        const face = document.getElementById('face');
+        for (let i = 0; i < 60; i++) {
+            const tick = document.createElement('div');
+            tick.className = 'tick' + (i % 5 === 0 ? ' hour' : '');
+            tick.style.transform = `rotate(${i * 6}deg)`;
+            face.appendChild(tick);
+        }
+
+        const hourHand = document.getElementById('hour-hand');
+        const minuteHand = document.getElementById('minute-hand');
+        const secondHand = document.getElementById('second-hand');
+        const dateEl = document.getElementById('date');
+
+        let offsetMs = 0;
+
+        async function syncTime() {
+            try {
+                const res = await fetch('/api/time');
+                const { epoch } = await res.json();
+                offsetMs = epoch * 1000 - Date.now();
+            } catch (err) {
+                // Keep ticking on the last known offset if the device is unreachable
+            }
+        }
+
+        function tick() {
+            const now = new Date(Date.now() + offsetMs);
+            const hours = now.getHours() % 12;
+            const minutes = now.getMinutes();
+            const seconds = now.getSeconds();
+
+            hourHand.style.transform = `rotate(${hours * 30 + minutes * 0.5}deg)`;
+            minuteHand.style.transform = `rotate(${minutes * 6 + seconds * 0.1}deg)`;
+            secondHand.style.transform = `rotate(${seconds * 6}deg)`;
+
+            dateEl.textContent = now.toLocaleDateString([], {
+                weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'
+            });
+        }
+
+        syncTime().then(tick);
+        setInterval(tick, 1000);
+        setInterval(syncTime, 30000);
+    </script>
+
+</body>
+
+</html>
