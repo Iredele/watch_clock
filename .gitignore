@@ -7,3 +7,6 @@ sdkconfig.old
 
 # macOS
 .DS_Store
+
+managed_components/
+dependencies.lock

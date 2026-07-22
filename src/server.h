@@ -1,16 +1,16 @@
 /*
  * Author: Dayo
  * Date:   07/22/2026
- * File:   fserver.h
+ * File:   server.h
  *
  * Interface for starting the embedded-flash web server.
  */
 
-#ifndef FSERVER_H
-#define FSERVER_H
+#ifndef SERVER_H
+#define SERVER_H
 
 #include "esp_err.h"
 
-esp_err_t file_server_start(void);
+esp_err_t web_server_start(void);
 
-#endif // FSERVER_H
+#endif // SERVER_H
