@@ -1,5 +1,7 @@
 /*
- * main.c
+ * Author: Dayo
+ * Date:   07/22/2026
+ * File:   main.c
  *
  * Wi-Fi + SNTP wall clock. Connects to the network, syncs the clock,
  * and starts the embedded web server.

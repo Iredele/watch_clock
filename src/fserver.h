@@ -1,5 +1,7 @@
 /*
- * fserver.h
+ * Author: Dayo
+ * Date:   07/22/2026
+ * File:   fserver.h
  *
  * Interface for starting the embedded-flash web server.
  */

@@ -1,5 +1,7 @@
 /*
- * fserver.c
+ * Author: Dayo
+ * Date:   07/22/2026
+ * File:   fserver.c
  *
  * Embedded-flash web server for the wall clock. Serves the clock pages
  * and a JSON time endpoint.
